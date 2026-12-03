@@ -25,7 +25,7 @@ import { useCarritoStore } from '../Store/UseCarritoStore.js';
             <img className="header__logo" src={logo} alt="" />
             <div>
             <h1 className="header__titulo">Fruti Valle</h1>
-            <p className="header__lema">Frutas frescas en Cali</p>
+            <p className="header__lema">Frutas fresca en Cali</p>
             </div>
         </div>
 
