@@ -7,7 +7,7 @@ import Layout from './layouts/layout.jsx';
 import SectionCatalogo from './sections/SectionCatalogo.jsx';
 import SectionCompras from './sections/SectionCompras.jsx';
 
-// Páginas (vistas que se cargan dentro de los Outlet)
+// Páginas (vistas que se cargan dentro de los Outlet;
 import Inicio from './pages/Inicio.jsx';
 import ProductosFetch from './pages/ProductosFetch.jsx';
 import ProductosAxios from './pages/ProductosAxios.jsx';
