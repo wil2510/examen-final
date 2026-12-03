@@ -4,18 +4,15 @@ import axios from 'axios';
 import { apiDummy } from '../Services/apy.Dummy.js';
 import { useCarritoStore } from '../Store/UseCarritoStore.js';
 import { formatearPrecio } from '../utils/formato.js';
-
-const CATEGORIAS = [
-    { valor: 'todas', texto: 'Todas' },
-    { valor: 'groceries', texto: 'Frutas y mercado' },
-];
+import {
+  esProductoDeAbarrotes,
+  esProductoFresco,
+} from '../utils/productos.js';
 
 function ProductosAxios() {
-    
     const [productos, setProductos] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState(null);
-    const [categoria, setCategoria] = useState('todas');
 
     const agregarProducto = useCarritoStore((state) => state.agregarProducto);
 
@@ -26,22 +23,20 @@ function ProductosAxios() {
         try {
             setCargando(true);
 
-            const endpoint =
-            categoria === 'todas'
-                ? '/products?limit=24'
-                : `/products/category/${categoria}`;
-
-            const respuesta = await apiDummy.get(endpoint, {
+            const respuesta = await apiDummy.get('/products/category/groceries', {
             signal: controlador.signal,
             });
 
-        
-            const normalizados = respuesta.data.products.map((p) => ({
+            const normalizados = respuesta.data.products
+              .filter(
+                (p) => esProductoDeAbarrotes(p) && !esProductoFresco(p)
+              )
+              .map((p) => ({
             id: `dj-${p.id}`, 
             titulo: p.title,
             precio: p.price,
             imagen: p.thumbnail,
-            categoria: p.category,
+            categoria: 'Abarrotes',
             }));
 
             setProductos(normalizados);
@@ -60,7 +55,7 @@ function ProductosAxios() {
 
 
         return () => controlador.abort();
-    }, [categoria]);
+    }, []);
 
     return (
         <div>
@@ -70,18 +65,6 @@ function ProductosAxios() {
             </h2>
 
 
-            <select
-            className="buscador"
-            value={categoria}
-            onChange={(e) => setCategoria(e.target.value)}
-            aria-label="Filtrar por categoría"
-            >
-            {CATEGORIAS.map((c) => (
-                <option key={c.valor} value={c.valor}>
-                {c.texto}
-                </option>
-            ))}
-            </select>
         </div>
 
         {cargando ? (

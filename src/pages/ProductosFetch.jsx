@@ -2,8 +2,12 @@ import { useState, useEffect } from 'react';
 
 import { useCarritoStore } from '../Store/UseCarritoStore.js';
 import { formatearPrecio } from '../utils/formato.js';
+import {
+  esProductoDeAbarrotes,
+  esProductoFresco,
+} from '../utils/productos.js';
 
-const URL_FAKESTORE = 'https://fakestoreapi.com/products';
+const URL_ABARROTES = 'https://dummyjson.com/products/category/groceries';
 
 function ProductosFetch() {
   // ---------- ESTADOS LOCALES ----------
@@ -27,7 +31,7 @@ function ProductosFetch() {
             setCargando(true);
 
             // 1. Hacemos la petición
-            const respuesta = await fetch(URL_FAKESTORE, {
+            const respuesta = await fetch(URL_ABARROTES, {
             signal: controlador.signal,
             });
 
@@ -39,15 +43,18 @@ function ProductosFetch() {
             // 3. Convertimos el cuerpo de la respuesta a JSON
             const datos = await respuesta.json();
 
-            // 4. NORMALIZAMOS: dejamos los datos con nuestros propios
-            //    nombres en español. El prefijo "fs-" evita que el id
-            //    choque con los productos de DummyJSON en el carrito.
-            const normalizados = datos.map((p) => ({
-            id: `fs-${p.id}`,
+            // Normalizamos los productos y mantenemos el mismo id que Axios
+            // para que el carrito reconozca el producto en ambas vistas.
+            const normalizados = datos.products
+              .filter(
+                (p) => esProductoDeAbarrotes(p) && esProductoFresco(p)
+              )
+              .map((p) => ({
+            id: `dj-${p.id}`,
             titulo: p.title,
             precio: p.price,
-            imagen: p.image,
-            categoria: p.category,
+            imagen: p.thumbnail,
+            categoria: 'Frutas y verduras',
             }));
 
             setProductos(normalizados);
@@ -93,7 +100,7 @@ function ProductosFetch() {
         <div>
         <div className="catalogo__barra">
             <h2 className="catalogo__titulo">
-            FakeStoreAPI <span className="etiqueta">fetch</span>
+            DummyJSON <span className="etiqueta">fetch</span>
             </h2>
 
             {/* Input CONTROLADO: su valor vive en el estado "busqueda" */}

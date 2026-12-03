@@ -18,7 +18,7 @@ function Inicio() {
             <article className="tarjeta-inicio">
             <img src={bannerCatalogo} alt="Vista previa del catálogo" />
             <h3>Catálogo</h3>
-            <p>Productos con fetch (FakeStoreAPI) y con Axios (DummyJSON).</p>
+            <p>Frutas y abarrotes cargados con fetch y Axios.</p>
             <button
                 type="button"
                 className="btn btn--primario"

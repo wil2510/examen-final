@@ -9,8 +9,6 @@ return (
     <p className="footer__apis">
         Apis usadas:
         {' '}
-        <a href="https://fakestoreapi.com" target="_blank" rel="noreferrer">Fake Store</a>
-        {' · '}
         <a href="https://dummyjson.com" target="_blank" rel="noreferrer">DummyJSON</a>
     </p>
     </footer>
