@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360">
-  <rect width="1200" height="360" fill="#CCFBF1"/>
-  <circle cx="1020" cy="40" r="210" fill="#99F6E4"/>
-  <circle cx="60" cy="350" r="190" fill="#A7F3D0"/>
+  <rect width="1200" height="360" fill="#F8F1E8"/>
+  <circle cx="1020" cy="40" r="210" fill="#F2DFCA"/>
+  <circle cx="60" cy="350" r="190" fill="#F4E4C5"/>
   <path d="M465 261c-54-68-15-139 67-132 22-55 119-44 133 22 79 15 91 114 28 150H497c-13-9-24-22-32-40Z" fill="#F97316"/>
-  <path d="M572 132c10-55 56-75 108-55-17 44-53 63-108 55Z" fill="#0F766E"/>
-  <path d="M587 132c21-26 46-42 76-53" fill="none" stroke="#134E4A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M572 132c10-55 56-75 108-55-17 44-53 63-108 55Z" fill="#6A4936"/>
+  <path d="M587 132c21-26 46-42 76-53" fill="none" stroke="#33251E" stroke-width="8" stroke-linecap="round"/>
   <circle cx="340" cy="240" r="60" fill="#FBBF24"/>
-  <path d="M340 180c4-33 31-45 60-36-8 29-29 43-60 39Z" fill="#14B8A6"/>
+  <path d="M340 180c4-33 31-45 60-36-8 29-29 43-60 39Z" fill="#6A4936"/>
   <circle cx="850" cy="243" r="57" fill="#DC2626"/>
-  <path d="M850 187c4-32 31-44 58-35-8 28-28 42-58 38Z" fill="#0F766E"/>
-  <text x="600" y="325" text-anchor="middle" fill="#134E4A" font-family="Arial,sans-serif" font-size="30" font-weight="700">Frutas frescas todos los días</text>
+  <path d="M850 187c4-32 31-44 58-35-8 28-28 42-58 38Z" fill="#6A4936"/>
+  <text x="600" y="325" text-anchor="middle" fill="#28211D" font-family="Arial,sans-serif" font-size="30" font-weight="700">Frutas frescas todos los días</text>
 </svg>
