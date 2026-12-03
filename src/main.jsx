@@ -12,7 +12,7 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     {/* BrowserRouter usa la URL del navegador (historial) para saber
         qué componente mostrar. Todo lo que use rutas debe ir dentro. */}
-    <BrowserRouter>
+    <BrowserRouter basename="/examen-final">
       <App />
     </BrowserRouter>
   </StrictMode>
